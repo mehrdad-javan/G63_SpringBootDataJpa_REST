@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="512" viewBox="0 0 1000 512" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455A64"/>
+    </marker>
+    <marker id="arrowP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6A1B9A"/>
+    </marker>
+    <style>
+      text { white-space: pre; }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 2px; }
+      .sub { font-size: 12.5px; font-style: italic; }
+      .m { font-family: Consolas, Menlo, monospace; font-size: 11.5px; fill: #37474F; }
+      .mb { font-family: Consolas, Menlo, monospace; font-size: 12px; font-weight: 700; }
+      .card-t { font-size: 12.5px; font-weight: 700; fill: #6A1B9A; }
+      .small { font-size: 11.5px; font-style: italic; fill: #546E7A; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="512" fill="#FFFFFF"/>
+
+  <!-- ===== Your code ===== -->
+  <rect x="270" y="16" width="460" height="66" rx="33" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="500" y="44" text-anchor="middle" class="label" fill="#2E7D32">YOUR CODE</text>
+  <text x="500" y="67" text-anchor="middle" class="mb" fill="#2E7D32">userRepository.save(user)</text>
+
+  <line x1="500" y1="84" x2="500" y2="108" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== Spring Data JPA ===== -->
+  <rect x="180" y="112" width="640" height="150" rx="14" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2.5"/>
+  <text x="500" y="140" text-anchor="middle" class="label" fill="#6A1B9A">SPRING DATA JPA</text>
+  <text x="500" y="159" text-anchor="middle" class="sub" fill="#6A1B9A">removes the repetitive code</text>
+
+  <rect x="200" y="172" width="282" height="74" rx="9" fill="#FFFFFF" stroke="#CE93D8" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="214" y="193" class="card-t">✎ you write only an interface</text>
+  <text x="214" y="214" class="m">interface UserRepository</text>
+  <text x="214" y="232" class="m">  extends JpaRepository&lt;User, Long&gt;</text>
+
+  <line x1="486" y1="209" x2="512" y2="209" stroke="#6A1B9A" stroke-width="2" marker-end="url(#arrowP)"/>
+
+  <rect x="518" y="172" width="282" height="74" rx="9" fill="#6A1B9A" filter="url(#shadow)"/>
+  <text x="532" y="193" font-size="12.5" font-weight="700" fill="#FFFFFF">⚙ Spring creates the class for you</text>
+  <text x="532" y="214" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#F3E5F5">save · findById · findAll</text>
+  <text x="532" y="232" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#F3E5F5">delete · count · …</text>
+
+  <line x1="500" y1="264" x2="500" y2="286" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="512" y="280" class="small">uses</text>
+
+  <!-- ===== JPA ===== -->
+  <rect x="180" y="290" width="640" height="56" rx="12" fill="#1565C0"/>
+  <text x="500" y="316" text-anchor="middle" class="label" fill="#FFFFFF">JPA · THE STANDARD</text>
+  <text x="500" y="335" text-anchor="middle" class="sub" fill="#BBDEFB">@Entity · @Id · EntityManager</text>
+
+  <line x1="500" y1="348" x2="500" y2="368" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== Hibernate ===== -->
+  <rect x="180" y="372" width="640" height="56" rx="12" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="500" y="398" text-anchor="middle" class="label" fill="#455A64">HIBERNATE</text>
+  <text x="500" y="417" text-anchor="middle" class="sub" fill="#546E7A">does the real work: writes &amp; runs the SQL</text>
+
+  <line x1="500" y1="430" x2="500" y2="450" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== Database ===== -->
+  <rect x="320" y="454" width="360" height="50" rx="25" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <g transform="translate(374,465)">
+    <ellipse cx="12" cy="4" rx="12" ry="4" fill="#E65100"/>
+    <path d="M0,4 v20 a12,4 0 0 0 24,0 v-20" fill="#E65100"/>
+    <path d="M0,12 a12,4 0 0 0 24,0" fill="none" stroke="#FFF3E0" stroke-width="1.2"/>
+    <path d="M0,19 a12,4 0 0 0 24,0" fill="none" stroke="#FFF3E0" stroke-width="1.2"/>
+  </g>
+  <text x="515" y="484" text-anchor="middle" class="label" fill="#E65100">DATABASE <tspan font-size="12.5" font-weight="400" font-style="italic" letter-spacing="0">(MySQL, H2, …)</tspan></text>
+
+  <!-- ===== Side brace ===== -->
+  <path d="M836,112 q10,0 10,10 v172 q0,10 10,14 q-10,4 -10,14 v172 q0,10 -10,10" fill="none" stroke="#90A4AE" stroke-width="1.8"/>
+  <text x="866" y="296" font-size="12.5" font-weight="700" fill="#455A64">all set up for you by</text>
+  <text x="866" y="316" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">spring-boot-starter-</text>
+  <text x="866" y="332" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">data-jpa</text>
+</svg>

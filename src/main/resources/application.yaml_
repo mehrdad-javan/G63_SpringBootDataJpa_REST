@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: G63_SpringBootDataJpa_REST

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455A64"/>
+    </marker>
+    <style>
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 2px; }
+      .sub { font-size: 12.5px; font-style: italic; }
+      .badge { fill: #FFFFFF; stroke: #1565C0; stroke-width: 1.3; filter: url(#shadow); }
+      .b-t { font-family: Consolas, Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0D47A1; }
+      .impl-t { font-size: 15px; font-weight: 700; }
+      .impl-s { font-size: 11.5px; }
+      .small { font-size: 11.5px; font-style: italic; fill: #546E7A; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="490" fill="#FFFFFF"/>
+
+  <!-- ===== Your code ===== -->
+  <rect x="270" y="20" width="460" height="72" rx="36" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="500" y="51" text-anchor="middle" class="label" fill="#2E7D32">YOUR CODE</text>
+  <text x="500" y="73" text-anchor="middle" class="sub" fill="#2E7D32">talks only to JPA, so it works with any implementation</text>
+
+  <line x1="500" y1="94" x2="500" y2="118" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="512" y="111" class="small">uses</text>
+
+  <!-- ===== JPA ===== -->
+  <rect x="150" y="122" width="700" height="118" rx="14" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+  <text x="500" y="152" text-anchor="middle" class="label" fill="#FFFFFF">JPA · THE STANDARD</text>
+  <text x="500" y="172" text-anchor="middle" class="sub" fill="#BBDEFB">a set of rules &amp; interfaces: it describes what to do, not how</text>
+  <g text-anchor="middle">
+    <rect x="232" y="188" width="120" height="36" rx="18" class="badge"/>
+    <text x="292" y="211" class="b-t">@Entity</text>
+    <rect x="368" y="188" width="120" height="36" rx="18" class="badge"/>
+    <text x="428" y="211" class="b-t">@Id</text>
+    <rect x="504" y="188" width="140" height="36" rx="18" class="badge"/>
+    <text x="574" y="211" class="b-t">EntityManager</text>
+    <rect x="660" y="188" width="108" height="36" rx="18" class="badge"/>
+    <text x="714" y="211" class="b-t">JPQL</text>
+  </g>
+
+  <!-- ===== Implementations ===== -->
+  <g stroke="#455A64" stroke-width="2">
+    <line x1="255" y1="284" x2="255" y2="246" marker-end="url(#arrow)"/>
+    <line x1="500" y1="284" x2="500" y2="246" marker-end="url(#arrow)"/>
+    <line x1="745" y1="284" x2="745" y2="246" marker-end="url(#arrow)"/>
+  </g>
+  <text x="266" y="270" class="small">implements</text>
+  <text x="511" y="270" class="small">implements</text>
+  <text x="756" y="270" class="small">implements</text>
+
+  <rect x="150" y="288" width="700" height="112" rx="14" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="166" y="308" font-size="12" font-weight="700" letter-spacing="1.5" fill="#546E7A">IMPLEMENTATIONS · do the real work</text>
+
+  <rect x="166" y="318" width="178" height="68" rx="10" fill="#FFFFFF" stroke="#1565C0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="255" y="346" text-anchor="middle" class="impl-t" fill="#1565C0">Hibernate</text>
+  <text x="255" y="368" text-anchor="middle" class="impl-s" fill="#1565C0">most used · Spring Boot default</text>
+
+  <rect x="411" y="318" width="178" height="68" rx="10" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="500" y="346" text-anchor="middle" class="impl-t" fill="#455A64">EclipseLink</text>
+  <text x="500" y="368" text-anchor="middle" class="impl-s" fill="#78909C">alternative</text>
+
+  <rect x="656" y="318" width="178" height="68" rx="10" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="745" y="346" text-anchor="middle" class="impl-t" fill="#455A64">OpenJPA</text>
+  <text x="745" y="368" text-anchor="middle" class="impl-s" fill="#78909C">alternative</text>
+
+  <!-- ===== Database ===== -->
+  <line x1="500" y1="402" x2="500" y2="424" stroke="#455A64" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="512" y="418" class="small">runs SQL on</text>
+
+  <rect x="320" y="428" width="360" height="52" rx="26" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <g transform="translate(372,440)">
+    <ellipse cx="12" cy="4" rx="12" ry="4" fill="#E65100"/>
+    <path d="M0,4 v20 a12,4 0 0 0 24,0 v-20" fill="#E65100"/>
+    <path d="M0,12 a12,4 0 0 0 24,0" fill="none" stroke="#FFF3E0" stroke-width="1.2"/>
+    <path d="M0,19 a12,4 0 0 0 24,0" fill="none" stroke="#FFF3E0" stroke-width="1.2"/>
+  </g>
+  <text x="515" y="459" text-anchor="middle" class="label" fill="#E65100">DATABASE <tspan font-size="12.5" font-weight="400" font-style="italic" letter-spacing="0">(MySQL, H2, …)</tspan></text>
+</svg>
