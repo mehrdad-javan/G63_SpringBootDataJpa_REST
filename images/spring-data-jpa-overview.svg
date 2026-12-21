@@ -74,8 +74,8 @@
   <text x="515" y="484" text-anchor="middle" class="label" fill="#E65100">DATABASE <tspan font-size="12.5" font-weight="400" font-style="italic" letter-spacing="0">(MySQL, H2, …)</tspan></text>
 
   <!-- ===== Side brace ===== -->
-  <path d="M836,112 q10,0 10,10 v172 q0,10 10,14 q-10,4 -10,14 v172 q0,10 -10,10" fill="none" stroke="#90A4AE" stroke-width="1.8"/>
-  <text x="866" y="296" font-size="12.5" font-weight="700" fill="#455A64">all set up for you by</text>
-  <text x="866" y="316" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">spring-boot-starter-</text>
-  <text x="866" y="332" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">data-jpa</text>
+  <path d="M836,112 q10,0 10,10 v134 q0,10 10,14 q-10,4 -10,14 v134 q0,10 -10,10" fill="none" stroke="#90A4AE" stroke-width="1.8"/>
+  <text x="866" y="258" font-size="12.5" font-weight="700" fill="#455A64">all set up for you by</text>
+  <text x="866" y="278" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">spring-boot-starter-</text>
+  <text x="866" y="294" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#455A64">data-jpa</text>
 </svg>

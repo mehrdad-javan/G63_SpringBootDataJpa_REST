@@ -8,22 +8,22 @@
 - [2 – Database & JPA Basics](#2-database--jpa-basics)
 - [3 – Spring Data JPA](#3--spring-data-jpa)
 - [4 – Entity Relationships](#4--entity-relationships)
-    - [4.1 One-to-One Mapping](#41-one-to-one-mapping)
-    - [4.2 One-to-Many Mapping](#42-one-to-many-mapping)
-    - [4.3 Many-to-One Mapping](#43-many-to-one-mapping)
-    - [4.4 Many-to-Many Mapping](#44-many-to-many-mapping)
-    - [4.5 Fetch Types (Lazy & Eager)](#45-fetch-types-lazy--eager)
-    - [4.6 Cascade Types](#46-cascade-types)
-    - [4.7 Orphan Removal](#47-orphan-removal)
+  - [4.1 One-to-One Mapping](#41-one-to-one-mapping)
+  - [4.2 One-to-Many Mapping](#42-one-to-many-mapping)
+  - [4.3 Many-to-One Mapping](#43-many-to-one-mapping)
+  - [4.4 Many-to-Many Mapping](#44-many-to-many-mapping)
+  - [4.5 Fetch Types (Lazy & Eager)](#45-fetch-types-lazy--eager)
+  - [4.6 Cascade Types](#46-cascade-types)
+  - [4.7 Orphan Removal](#47-orphan-removal)
 - [5 – OPTIONAL: Advanced JPA](#5--optional-advanced-jpa)
-    - [5.1 Transactions & @Transactional](#51-transactions--transactional)
-    - [5.2 Projections](#52-projections)
-    - [5.3 DTO Mapping](#53-dto-mapping)
-    - [5.4 Auditing](#54-auditing)
-    - [5.5 Optimistic & Pessimistic Locking](#55-optimistic--pessimistic-locking)
+  - [5.1 Transactions & @Transactional](#51-transactions--transactional)
+  - [5.2 Projections](#52-projections)
+  - [5.3 DTO Mapping](#53-dto-mapping)
+  - [5.4 Auditing](#54-auditing)
+  - [5.5 Optimistic & Pessimistic Locking](#55-optimistic--pessimistic-locking)
 - [6 – OPTIONAL: Testing](#6--optional-testing)
-    - [6.1 Unit Testing with JUnit](#61-unit-testing-with-junit)
-    - [6.2 Repository Testing](#63-repository-testing)
+  - [6.1 Unit Testing with JUnit](#61-unit-testing-with-junit)
+  - [6.2 Repository Testing](#63-repository-testing)
 
 ---
 
@@ -153,11 +153,11 @@ Think of dependencies as **tools you add to your project**. Each one gives your 
 A typical Spring Boot project follows this structure:
 
 - `src/main/java`: Contains the main Java source code.
-    - `...application.java`: The entry point (Main class with `@SpringBootApplication`).
+  - `...application.java`: The entry point (Main class with `@SpringBootApplication`).
 - `src/main/resources`:
-    - `static/`: For static assets (HTML, CSS, JS).
-    - `templates/`: For server-side templates (Thymeleaf).
-    - `application.properties` / `yml`: Configuration files.
+  - `static/`: For static assets (HTML, CSS, JS).
+  - `templates/`: For server-side templates (Thymeleaf).
+  - `application.properties` / `yml`: Configuration files.
 - `src/test/java`: Contains unit and integration tests.
 - `pom.xml` (Maven) or `build.gradle`: Manages dependencies and build settings.
 
@@ -211,7 +211,7 @@ Instead of manually defining dozens of beans, Spring Boot *intelligently guesses
 At startup, Spring Boot:
 
 1. Scans the **classpath** (your Maven/Gradle dependencies)
-   - **classpath**: Where Java looks to find your code and libraries.
+  - **classpath**: Where Java looks to find your code and libraries.
 2. Checks for **known libraries** (Web, JPA, Security, DataSource, etc.)
 3. Applies matching **auto-configuration classes**
 4. Backs off if you already defined your own configuration
@@ -498,18 +498,62 @@ Used when one entity is associated with exactly one other entity.
 - **Example:** A `User` has one `UserProfile`.
 - **Annotation:** `@OneToOne`
 
+#### Unidirectional or bidirectional?
+
+![Unidirectional: one side knows the other. Bidirectional: both sides know each other.](images/one-to-one-direction.svg)
+
+Imagine that Anna is a `User`, and she has a `UserProfile` with her nickname and address:
+
+- **Unidirectional (one way):** the profile knows that it belongs to Anna, but Anna's `User` object doesn't know about
+  the profile. If you have the profile, you can find Anna. If you only have Anna, you can't get to her profile.
+- **Bidirectional (both ways):** the profile knows that it belongs to Anna, and Anna's `User` object also knows her
+  profile. You can start from either one and find the other.
+
+**Unidirectional:** only `UserProfile` has a field for the other class.
+
 ```java
 @Entity
+public class UserProfile {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne
+    @JoinColumn(name = "user_id") // creates the foreign key column
+    private User user;
+}
+```
+
+**Bidirectional:** keep the code above, and add a field in `User`.
+
+```java
+@Entity
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "user_profile_id", referencedColumnName = "id")
-    private UserProfile userProfile;
+    @OneToOne(mappedBy = "user") // "user" is the field name in UserProfile
+    private UserProfile profile;
 }
 ```
+
+`mappedBy = "user"` means: *"This is the same relationship as the `user` field in `UserProfile`. Don't create a second
+foreign key."*
+
+**The database is the same in both cases:** one foreign key, `user_id`, in the `user_profile` table. The direction only
+decides which Java object can reach the other.
+
+#### Which one should I use?
+
+Ask: **"Do I need to go from the user to the profile in my code?"**
+
+- **No:** use unidirectional. It is simpler, so start here.
+- **Yes:** use bidirectional. For example, you show a user's page with their profile, or deleting a user should also
+  delete the profile.
+
+> **Remember:** in a bidirectional relationship, set both sides: `user.setProfile(profile)` and `profile.setUser(user)`.
 
 ### 4.2 One-to-Many Mapping
 
@@ -560,10 +604,10 @@ public class Event {
 This defines **when** the related data should be loaded from the database.
 
 1.  **EAGER**: The related data is loaded immediately along with the main entity.
-    - Default for: `@OneToOne`, `@ManyToOne`.
+  - Default for: `@OneToOne`, `@ManyToOne`.
 2.  **LAZY**: The related data is loaded only when you actually call the getter method (e.g., `user.getUserProfile()`).
-    - Default for: `@OneToMany`, `@ManyToMany`.
-    - **Recommendation:** Use LAZY as much as possible to improve performance.
+  - Default for: `@OneToMany`, `@ManyToMany`.
+  - **Recommendation:** Use LAZY as much as possible to improve performance.
 
 ### 4.6 Cascade Types
 
@@ -621,12 +665,12 @@ List<UserNameView> findByEmail(String email);
 
 ### 5.3 DTO Mapping
 
-**Data Transfer Objects (DTOs)** are objects used to carry data between layers (e.g., from the API to the Service). 
+**Data Transfer Objects (DTOs)** are objects used to carry data between layers (e.g., from the API to the Service).
 
 - **Why use DTOs?**
-    - Hide internal database structure.
-    - Reduce the size of the data sent over the network.
-    - Avoid circular references in JSON.
+  - Hide internal database structure.
+  - Reduce the size of the data sent over the network.
+  - Avoid circular references in JSON.
 
 - **How to map?** You can map manually, use a library like ModelMapper/MapStruct, or use Java **Records**.
 
@@ -655,9 +699,9 @@ JPA Auditing automatically tracks when an entity was created or modified and by 
 Used to handle **concurrency** when multiple users try to update the same data at the same time.
 
 1.  **Optimistic Locking**: Assumes no conflict will happen. Uses a `@Version` column. If the version changes while you are editing, an exception is thrown.
-    - **Annotation:** `@Version`
+  - **Annotation:** `@Version`
 2.  **Pessimistic Locking**: Locks the database row so no one else can read or write until the transaction is finished.
-    - **Annotation:** `@Lock(LockModeType.PESSIMISTIC_WRITE)`
+  - **Annotation:** `@Lock(LockModeType.PESSIMISTIC_WRITE)`
 
 ---
 
@@ -670,24 +714,24 @@ Testing is a crucial part of the development lifecycle. It ensures that your cod
 **JUnit 5** is the standard testing framework for Java. A unit test focuses on a single "unit" of code (usually a method) in isolation.
 
 - **Core Annotations:**
-    - `@Test`: Marks a method as a test case.
-    - `@BeforeEach`: Runs before every test method (used for setup).
-    - `@AfterEach`: Runs after every test method (used for cleanup).
-    - `@DisplayName`: Provides a custom name for the test.
+  - `@Test`: Marks a method as a test case.
+  - `@BeforeEach`: Runs before every test method (used for setup).
+  - `@AfterEach`: Runs after every test method (used for cleanup).
+  - `@DisplayName`: Provides a custom name for the test.
 
 - **Assertions:** Used to verify results.
-    - `assertEquals(expected, actual)`
-    - `assertTrue(condition)`
-    - `assertThrows(Exception.class, () -> logic)`
+  - `assertEquals(expected, actual)`
+  - `assertTrue(condition)`
+  - `assertThrows(Exception.class, () -> logic)`
 
 ### 6.2 Repository Testing
 
 Spring Boot provides `@DataJpaTest` for testing the persistence layer.
 
 - **Features:**
-    - Configures an in-memory database (like H2).
-    - Scans for `@Entity` classes and Spring Data Repositories.
-    - **Transactional:** Tests are rolled back by default, so they don't affect the database.
+  - Configures an in-memory database (like H2).
+  - Scans for `@Entity` classes and Spring Data Repositories.
+  - **Transactional:** Tests are rolled back by default, so they don't affect the database.
 
 ```java
 @DataJpaTest

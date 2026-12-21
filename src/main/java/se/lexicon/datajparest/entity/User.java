@@ -29,6 +29,8 @@ public class User {
     @Column(nullable = false, updatable = false)
     private Instant createDate;
 
+    @OneToOne
+    private UserProfile userProfile;
 
     @PrePersist
     void prePersist() {
