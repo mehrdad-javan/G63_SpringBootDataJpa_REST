@@ -9,8 +9,8 @@ import java.time.Instant;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@ToString
-@EqualsAndHashCode
+@ToString(exclude = "userProfile")
+@EqualsAndHashCode(exclude = "userProfile")
 
 @Entity
 @Table(name = "users")
@@ -27,9 +27,11 @@ public class User {
     private String fullName;
 
     @Column(nullable = false, updatable = false)
+    //@Setter(AccessLevel.NONE)
     private Instant createDate;
 
-    @OneToOne
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    //@ToString.Exclude
     private UserProfile userProfile;
 
     @PrePersist

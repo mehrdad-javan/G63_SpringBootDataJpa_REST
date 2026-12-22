@@ -7,8 +7,8 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode
-@ToString
+@EqualsAndHashCode(exclude = "user")
+@ToString(exclude = "user")
 
 @Entity
 //@Table(name = "user_profiles")
@@ -33,7 +33,7 @@ public class UserProfile {
     @Column(length = 1000000, name = "profile_image")
     private byte[] profileImage;
 
-    @OneToOne
+    @OneToOne()
     @JoinColumn(name = "user_id")
     private User user;
 }
