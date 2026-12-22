@@ -4,13 +4,15 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@ToString(exclude = "userProfile")
-@EqualsAndHashCode(exclude = "userProfile")
+@ToString(exclude = {"userProfile", "createdEvents"})
+@EqualsAndHashCode(exclude = {"userProfile", "createdEvents"})
 
 @Entity
 @Table(name = "users")
@@ -20,7 +22,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true,nullable = false, length = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
 
     @Column(nullable = false, length = 100)
@@ -30,9 +32,13 @@ public class User {
     //@Setter(AccessLevel.NONE)
     private Instant createDate;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     //@ToString.Exclude
     private UserProfile userProfile;
+
+    @OneToMany(mappedBy = "createdBy", fetch = FetchType.LAZY)
+    private List<Event> createdEvents = new ArrayList<>();
+
 
     @PrePersist
     void prePersist() {

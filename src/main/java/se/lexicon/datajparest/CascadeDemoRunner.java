@@ -28,8 +28,10 @@ public class CascadeDemoRunner implements CommandLineRunner {
     public void run(String... args) throws Exception {
         //saveUserAndProfileWithoutCascade();
 
-        saveUserAndProfileWithCascade();
-        deleteUserWithCascade();
+        //saveUserAndProfileWithCascade();
+        //deleteUserWithCascade();
+
+        //removeUserProfile();
     }
 
 
@@ -49,7 +51,6 @@ public class CascadeDemoRunner implements CommandLineRunner {
         IO.println("User profile created: " + createdUserProfile);
 
     }
-
 
     private void saveUserAndProfileWithCascade() {
         IO.println("################### Saving user and profile with cascade... ###################");
@@ -76,4 +77,13 @@ public class CascadeDemoRunner implements CommandLineRunner {
         IO.println("User deleted: " + anna);
     }
 
+    private void removeUserProfile() {
+        IO.println("################### Removing user profile... ###################");
+        Optional<User> userOptional = userRepository.findByEmail("anna@example.com");
+        User anna = userOptional.get();
+        anna.setUserProfile(null);
+        User user = userRepository.save(anna);
+        IO.println("User: " + user);
+        IO.println("User Profile: " + user.getUserProfile());
+    }
 }
